@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструкция: Носки с пяткой «Стронг» (5 спиц № 2, плотность 17 п. × 22 р. в 5×5 см)</title>
+    <style>
+        :root {
+            --bg-color: #161514;
+            --card-bg: #201e1c;
+            --card-border: #332f2b;
+            --text-main: #edeae6;
+            --text-muted: #a69f97;
+            --accent: #e59838;
+            --accent-dim: rgba(229, 152, 56, 0.14);
+            --accent-hover: #f2aa4c;
+            --tip-bg: #26221b;
+            --tip-border: #b87324;
+            --badge-bg: #2d2925;
+            --success: #5cb85c;
+            --success-dim: rgba(92, 184, 92, 0.16);
+            --info-bg: #1e242b;
+            --info-border: #4a89dc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem 6rem 1rem;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-top: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .spec-item {
+            background: var(--badge-bg);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .spec-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .spec-value {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Панель счетчика рядов */
+        .counter-panel {
+            position: sticky;
+            top: 0.75rem;
+            z-index: 100;
+            background: rgba(32, 30, 28, 0.97);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .counter-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stage-select {
+            background: var(--badge-bg);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            padding: 0.45rem 0.75rem;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            max-width: 100%;
+        }
+
+        .stage-select:focus {
+            border-color: var(--accent);
+        }
+
+        .counter-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .btn-counter {
+            background: var(--badge-bg);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            width: 2.6rem;
+            height: 2.6rem;
+            font-size: 1.35rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .btn-counter:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-counter:active {
+            transform: scale(0.95);
+        }
+
+        .btn-plus {
+            background: var(--accent);
+            color: #161514;
+            border-color: var(--accent);
+            width: 3.2rem;
+        }
+
+        .btn-plus:hover {
+            background: var(--accent-hover);
+            color: #161514;
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            padding: 0.45rem 0.7rem;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .btn-reset:hover {
+            color: var(--text-main);
+            border-color: var(--text-muted);
+        }
+
+        .counter-display {
+            display: flex;
+            align-items: baseline;
+            gap: 0.35rem;
+            min-width: 5.5rem;
+            justify-content: center;
+        }
+
+        .count-current {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .count-target {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--badge-bg);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.2s ease, background-color 0.2s ease;
+        }
+
+        .progress-fill.done {
+            background: var(--success);
+        }
+
+        .counter-hint {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .hint-badge {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .hint-badge.done {
+            color: var(--success);
+        }
+
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .stage-jump-btn {
+            background: var(--accent-dim);
+            color: var(--accent);
+            border: 1px solid rgba(229, 152, 56, 0.35);
+            border-radius: 5px;
+            padding: 0.22rem 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .stage-jump-btn:hover {
+            background: var(--accent);
+            color: #161514;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin: 1.35rem 0 0.65rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 0.75rem;
+        }
+
+        ul, ol {
+            padding-left: 1.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        li {
+            margin-bottom: 0.55rem;
+        }
+
+        li::marker {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Кликабельные ссылки на приемы */
+        .tech-link {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.15s ease, background-color 0.15s ease;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+
+        .tech-link:hover {
+            background: var(--accent-dim);
+            color: var(--accent-hover);
+        }
+
+        .callout {
+            background: var(--tip-bg);
+            border-left: 3px solid var(--tip-border);
+            padding: 0.9rem 1.1rem;
+            border-radius: 0 6px 6px 0;
+            margin: 1rem 0;
+            font-size: 0.94rem;
+        }
+
+        .callout-info {
+            background: var(--info-bg);
+            border-left: 3px solid var(--info-border);
+            padding: 0.9rem 1.1rem;
+            border-radius: 0 6px 6px 0;
+            margin: 1rem 0;
+            font-size: 0.94rem;
+        }
+
+        .result-box {
+            background: var(--accent-dim);
+            border: 1px solid rgba(229, 152, 56, 0.3);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-top: 0.85rem;
+            font-size: 0.94rem;
+        }
+
+        /* Карточки пошаговых схем */
+        .step-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin: 0.85rem 0 1.1rem 0;
+        }
+
+        .step-card {
+            background: var(--badge-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            gap: 0.85rem;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            background: var(--accent);
+            color: #161514;
+            font-weight: 800;
+            font-size: 0.85rem;
+            min-width: 1.65rem;
+            height: 1.65rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.1rem;
+            flex-shrink: 0;
+        }
+
+        /* Справочник техник (прибавки и убавки) */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.9rem;
+            margin-top: 0.85rem;
+        }
+
+        .tech-card {
+            background: var(--badge-bg);
+            border: 1px solid var(--card-border);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 1rem 1.15rem;
+            scroll-margin-top: 6.5rem;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .tech-card.dec-card {
+            border-left-color: var(--info-border);
+        }
+
+        .tech-card.flash {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(229, 152, 56, 0.35);
+        }
+
+        .tech-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .tech-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .tech-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+
+        .tech-badge.dec {
+            background: rgba(74, 137, 220, 0.16);
+            color: #7ab3f5;
+        }
+
+        .tech-where {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 0.45rem;
+        }
+
+        /* Схема 4 спиц */
+        .needles-diagram {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.65rem;
+            margin: 0.85rem 0;
+            background: #1a1816;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px dashed var(--card-border);
+        }
+
+        .needle-box {
+            background: var(--badge-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.9rem;
+        }
+
+        .needle-box.heel-side {
+            border-left: 3px solid var(--accent);
+        }
+
+        .needle-box.top-side {
+            border-left: 3px solid var(--info-border);
+        }
+
+        .rhythm-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin: 0.65rem 0;
+        }
+
+        .pill {
+            background: var(--badge-bg);
+            border: 1px solid var(--card-border);
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            transition: all 0.15s ease;
+        }
+
+        .pill.active-row {
+            background: var(--accent);
+            color: #161514;
+            border-color: var(--accent);
+            transform: scale(1.06);
+        }
+
+        .pill.passed-row {
+            background: var(--success-dim);
+            color: var(--success);
+            border-color: rgba(92, 184, 92, 0.4);
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            margin-bottom: 0.65rem;
+            cursor: pointer;
+        }
+
+        .check-item input[type="checkbox"] {
+            accent-color: var(--accent);
+            width: 1.1rem;
+            height: 1.1rem;
+            margin-top: 0.25rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .check-item input[type="checkbox"]:checked + span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Всплывающее окно с описанием техники */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            max-width: 540px;
+            width: 100%;
+            padding: 1.5rem;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .modal-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .modal-close {
+            background: var(--badge-bg);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            width: 2rem;
+            height: 2rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .modal-body {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-bottom: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .needles-diagram {
+                grid-template-columns: 1fr;
+            }
+            .counter-top {
+                justify-content: center;
+            }
+            .stage-select {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                color: #111111;
+                padding: 0;
+            }
+            .counter-panel, .stage-jump-btn, .modal-backdrop {
+                display: none !important;
+            }
+            header, section {
+                background: #ffffff;
+                border: 1px solid #cccccc;
+                break-inside: avoid;
+            }
+            .spec-item, .pill, .callout, .callout-info, .result-box, .step-card, .needle-box, .tech-card {
+                background: #f7f7f7;
+                border-color: #cccccc;
+                color: #111111;
+            }
+            h2, .highlight, .tag, .tech-link {
+                color: #9a5b0d;
+                border-bottom: none;
+            }
+            strong, .tech-title {
+                color: #000000;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="tag">Пересчет под плотность • Размер 42–43 • 5 спиц № 2</span>
+            <h1>Мужские носки с пяткой «Стронг»</h1>
+            <p class="subtitle">Вязание сверху вниз на <strong>5 чулочных спицах № 2</strong> по вашей плотности: <strong>17 петель × 22 ряда в образце 5×5 см</strong> (3,4 п./см и 4,4 р./см)</p>
+
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <span class="spec-label">Спицы и инструменты</span>
+                    <span class="spec-value">5 чулочных спиц № 2, маркеры, тонкая металлическая игла, ножницы</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Набор петель</span>
+                    <span class="spec-value">76 петель (по 19 п. на 4 спицах) + 1 п. для замыкания</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Длина стопы</span>
+                    <span class="spec-value">~27 см (119 рядов от задника пятки до конца мыска)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Интерактивный счетчик рядов -->
+        <div class="counter-panel" id="rowCounterPanel">
+            <div class="counter-top">
+                <select id="stageSelect" class="stage-select" aria-label="Выбор этапа вязания">
+                    <option value="cuff">1. Манжета — резинка 2×2 (20 рядов)</option>
+                    <option value="leg">2. Паголенок — лицевая гладь (68 рядов)</option>
+                    <option value="gusset">3. Пятка: клин подъема (36 рядов)</option>
+                    <option value="heelturn">4. Пятка: поворот укороч. рядами (36 рядов)</option>
+                    <option value="foot">5. Стопа — лицевая гладь (77 рядов)</option>
+                    <option value="toe">6. Ленточный мысок — убавки (24 ряда)</option>
+                </select>
+
+                <div class="counter-controls">
+                    <button type="button" class="btn-counter" id="btnMinus" title="Убавить 1 ряд">−</button>
+                    <div class="counter-display">
+                        <span class="count-current" id="countCurrent">0</span>
+                        <span class="count-target">/ <span id="countTarget">20</span></span>
+                    </div>
+                    <button type="button" class="btn-counter btn-plus" id="btnPlus" title="Прибавить 1 ряд">+</button>
+                    <button type="button" class="btn-reset" id="btnReset" title="Сбросить текущий этап">Сброс</button>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="counter-hint">
+                <span id="stageActionHint" class="hint-badge">Нажмите «+», когда провяжете 1-й ряд (спицы 1 → 2 → 3 → 4)</span>
+                <span id="stitchesInfo">Всего: 76 п. (по 19 п. на каждой из 4 спиц № 2)</span>
+            </div>
+        </div>
+
+        <!-- Ориентир: начало ряда и распределение петель -->
+        <section>
+            <h2>Ориентир: начало ряда и распределение на 5 спицах № 2</h2>
+            <div class="callout-info">
+                <strong>Что считается началом ряда:</strong> Начало кругового ряда проходит строго <strong>по центру задней стенки пятки (середина голени сзади)</strong> — на границе между <strong>4-й и 1-й спицами</strong> (там же находится хвостик нити от набора петель). Ряд считается законченным, когда вы последовательно провязали все петли на <strong>1-й, 2-й, 3-й и 4-й спицах</strong>.
+            </div>
+
+            <div class="needles-diagram">
+                <div class="needle-box heel-side">
+                    <strong>Спица 1 (19 п.)</strong> — правая половина пятки/подошвы.<br>
+                    <em>Ряд начинается с 1-й петли этой спицы!</em>
+                </div>
+                <div class="needle-box heel-side">
+                    <strong>Спица 2 (19 п.)</strong> — левая половина пятки/подошвы.<br>
+                    <em>Вместе со спицей 1 = 38 петель пятки.</em>
+                </div>
+                <div class="needle-box top-side">
+                    <strong>Спица 3 (19 п.)</strong> — левая половина верха стопы.<br>
+                    <em>Отдыхает во время вязания пятки.</em>
+                </div>
+                <div class="needle-box top-side">
+                    <strong>Спица 4 (19 п.)</strong> — правая половина верха стопы.<br>
+                    <em>Последняя петля этой спицы — конец кругового ряда.</em>
+                </div>
+            </div>
+        </section>
+
+        <!-- Этап 1: Набор, манжета, паголенок -->
+        <section>
+            <h2>
+                <span>1. Пошаговый набор петель, манжета и паголенок</span>
+                <span>
+                    <button type="button" class="stage-jump-btn" onclick="selectStage('cuff')">Счетчик: Манжета</button>
+                    <button type="button" class="stage-jump-btn" onclick="selectStage('leg')">Счетчик: Паголенок</button>
+                </span>
+            </h2>
+
+            <h3>Пошаговая схема старонорвежского набора (76 + 1 петля)</h3>
+            <p>Этот способ формирует эластичный витой край, который не сдавливает ногу. Набирайте на две сложенные вместе спицы № 2 (или одну спицу № 2,5), чтобы край не стянуло:</p>
+            <div class="step-cards">
+                <div class="step-card">
+                    <span class="step-num">1</span>
+                    <div><strong>Положение нитей:</strong> Оставьте свободный конец длиной ~120 см. Положите <strong>короткий конец на указательный палец</strong> левой руки, а <strong>нить от мотка — на большой палец</strong>. Сделайте первую обычную начальную петлю и затяните.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">2</span>
+                    <div><strong>Заход под нить большого пальца:</strong> Введите спицы <strong>сверху вниз под обе нити</strong> (переднюю и заднюю) на большом пальце левой руки (как бы нырнув внутрь петли на большом пальце).</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">3</span>
+                    <div><strong>Подхват нити:</strong> Движением снизу вверх подхватите <strong>дальнюю (внутреннюю) нить</strong> с большого пальца и выведите ее вниз через образовавшуюся петлю на большом пальце.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">4</span>
+                    <div><strong>Захват с указательного пальца:</strong> Переведите кончики спиц к указательному пальцу, подхватите рабочую нить сверху вниз и протяните ее обратно в петельку на большом пальце. Сбросьте петлю с большого пальца и аккуратно подтяните нить.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">5</span>
+                    <div><strong>Набор и распределение по спицам № 2:</strong> Повторяйте шаги 2–4, пока на спицах не окажется <span class="highlight">77 петель</span> (76 основных + 1 дополнительная для замыкания). Переснимите петли на 4 рабочие спицы № 2: <strong>1-я спица — 19 п., 2-я — 19 п., 3-я — 19 п., 4-я — 20 п.</strong></div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">6</span>
+                    <div><strong>Замыкание в круг:</strong> Проверьте, чтобы наборный край не перекрутился (косичка должна смотреть строго внутрь круга). Переснимите последнюю (20-ю) петлю с 4-й спицы на 1-ю спицу. Левой спицей накиньте 1-ю петлю с 1-й спицы на переснятую петлю и спустите ее. Верните оставшуюся петлю на 4-ю спицу и подтяните нити. На всех 4 спицах стало ровно по <strong>19 петель</strong>.</div>
+                </div>
+            </div>
+
+            <label class="check-item">
+                <input type="checkbox" id="chk-cuff">
+                <span><strong>Манжета (~4,5 см):</strong> Провяжите <span class="highlight">20 рядов</span> по кругу резинкой 2×2 (2 лицевые, 2 изнаночные). На каждой спице 19 петель — рисунок переходит со спицы на спицу непрерывно (например: 1-я спица заканчивается 1 лиц., 2-я начинается с 1 лиц. и 2 изн.).</span>
+            </label>
+            <label class="check-item">
+                <input type="checkbox" id="chk-leg">
+                <span><strong>Паголенок (~15,5 см):</strong> Перейдите на лицевую гладь (все петли лицевые) и свяжите прямо <span class="highlight">68 рядов</span>.</span>
+            </label>
+        </section>
+
+        <!-- Этап 2: Пятка Стронг -->
+        <section>
+            <h2>2. Пятка «Стронг» (на 1-й и 2-й спицах)</h2>
+            <p>Пятка формируется только на петлях <strong>1-й и 2-й спиц</strong> (всего <span class="highlight">38 петель</span>). Петли 3-й и 4-й спиц (38 п.) образуют верх стопы. <em>Нажмите на название любого приема, чтобы открыть подсказку по технике выполнения.</em></p>
+
+            <h3>
+                <span>Этап 1: Клин подъема (круговое вязание — 36 рядов)</span>
+                <button type="button" class="stage-jump-btn" onclick="selectStage('gusset')">Счетчик: Клин (36 р.)</button>
+            </h3>
+            <ul>
+                <li><strong>Подготовка (центр задника):</strong> Центр пятки находится <strong>на стыке 1-й и 2-й спиц</strong>: последняя (19-я) петля 1-й спицы и первая (1-я) петля 2-й спицы — это <strong>2 центральные петли</strong>. Повесьте маркер перед 19-й петлей 1-й спицы и второй маркер после 1-й петли 2-й спицы (схема пятки: 18 п. — маркер — 2 центр. п. — маркер — 18 п.).</li>
+                <li><strong>Прибавки (в каждом 2-м ряду, всего 18 прибавок с каждой стороны):</strong>
+                    <ul>
+                        <li><strong>Нечетные ряды (1, 3, 5... 35):</strong> На 1-й спице вяжите лицевыми до первого маркера → выполните <a class="tech-link" data-tech="inc-left">прибавку из нижнего ряда с наклоном влево</a> → переснимите маркер, провяжите 2 центральные петли (одну на 1-й спице, вторую на 2-й спице), переснимите второй маркер → выполните <a class="tech-link" data-tech="inc-right">прибавку из нижнего ряда с наклоном вправо</a> → довяжите 2-ю, 3-ю и 4-ю спицы лицевыми.</li>
+                        <li><strong>Четные ряды (2, 4, 6... 36):</strong> Все 4 спицы вяжите лицевыми без прибавок.</li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="result-box">
+                <strong>Итог этапа:</strong> На 1-й и 2-й спицах стало по <span class="highlight">37 петель</span> (всего <span class="highlight">74 петли</span> на пятке: 36 + 2 + 36). На 3-й и 4-й спицах по-прежнему по 19 петель.
+            </div>
+
+            <h3>
+                <span>Этап 2: Поворот пятки (укороченные ряды — 36 рядов)</span>
+                <button type="button" class="stage-jump-btn" onclick="selectStage('heelturn')">Счетчик: Поворот (36 р.)</button>
+            </h3>
+            <p>Для удобства на время поворота пятки можно объединить петли 1-й и 2-й спиц на одну спицу № 2 (или продолжать вязать на спицах 1 и 2). Спицы 3 и 4 пока не трогаем:</p>
+            <ol>
+                <li><strong>1-й ряд (лицевой):</strong> Провяжите лицевыми все петли 1-й спицы, переснимите 1-й маркер, провяжите 2 центральные петли, снимите 2-й маркер (он больше не нужен). Следующие 2 петли провяжите <a class="tech-link" data-tech="dec-knit-left">вместе лицевой с наклоном влево</a>, затем <strong>1 лицевую</strong>. Разверните работу на изнаночную сторону.</li>
+                <li><strong>2-й ряд (изнаночный):</strong> Первую петлю снимите как кромочную (нить перед работой), вяжите изнаночными до 1-го маркера, снимите его. Провяжите 2 петли <a class="tech-link" data-tech="dec-purl">вместе изнаночной за переднюю стенку</a>, затем <strong>1 изнаночную</strong>. Разверните работу на лицевую сторону.</li>
+                <li><strong>Ряды с 3-го по 34-й:</strong> Вяжите укороченными рядами, ориентируясь на разрыв (окошко) между петлями:
+                    <ul>
+                        <li><em>Нечетные ряды (лицевые):</em> снимите 1-ю петлю, вяжите лицевыми до петли перед разрывом, провяжите петлю до разрыва и петлю после разрыва <a class="tech-link" data-tech="dec-knit-left">вместе лицевой с наклоном влево</a>, 1 лицевая, разворот.</li>
+                        <li><em>Четные ряды (изнаночные):</em> снимите 1-ю петлю, вяжите изнаночными до петли перед разрывом, провяжите две петли вокруг разрыва <a class="tech-link" data-tech="dec-purl">вместе изнаночной</a>, 1 изнаночная, разворот.</li>
+                    </ul>
+                </li>
+                <li><strong>35-й ряд (лицевой, выход в круг):</strong> Снимите кромочную, провяжите лицевыми до левого разрыва (после него осталась последняя 1 петля пятки). Провяжите две петли вокруг разрыва <a class="tech-link" data-tech="dec-knit-left">вместе лицевой с наклоном влево</a>. Не разворачивайте работу! Переходите на круговое вязание: провяжите лицевыми <strong>3-ю спицу (19 п.)</strong> и <strong>4-ю спицу (19 п.)</strong>.</li>
+                <li><strong>36-й ряд (замыкание правой стороны):</strong> Дойдя до начала 1-й спицы, вы увидите 1 оставшуюся петлю перед правым разрывом. Провяжите ее вместе со следующей петлей после разрыва <a class="tech-link" data-tech="dec-knit-right">лицевой с наклоном вправо</a>, хорошо подтянув нить, и довяжите ряд до конца (пройдя 1-ю, 2-ю, 3-ю и 4-ю спицы).</li>
+            </ol>
+
+            <div class="callout">
+                <strong>Как вернуться к началу ряда:</strong> После 36-го ряда распределите 38 петель пятки обратно поровну: <strong>по 19 петель на 1-ю и 2-ю спицы</strong>. Граница между 4-й и 1-й спицами снова стала точным началом кругового ряда!
+            </div>
+        </section>
+
+        <!-- Этап 3: Стопа и мысок -->
+        <section>
+            <h2>
+                <span>3. Стопа и ленточный мысок</span>
+                <span>
+                    <button type="button" class="stage-jump-btn" onclick="selectStage('foot')">Счетчик: Стопа</button>
+                    <button type="button" class="stage-jump-btn" onclick="selectStage('toe')">Счетчик: Мысок</button>
+                </span>
+            </h2>
+            <label class="check-item">
+                <input type="checkbox" id="chk-foot">
+                <span><strong>Стопа (~17,5 см прямого участка):</strong> Вяжите по кругу лицевой гладью по всем 4 спицам № 2 <span class="highlight">77 рядов</span> (или до середины/конца мизинца при примерке). В первых 2–3 рядах на стыках между 2-й и 3-й, а также 4-й и 1-й спицами плотно подтягивайте нить.</span>
+            </label>
+
+            <h3>Ленточный мысок (24 ряда)</h3>
+            <ul>
+                <li><strong>Как делать убавки на 5 спицах (4 убавки за круг):</strong>
+                    <ul>
+                        <li><strong>1-я спица (начало подошвы):</strong> 1 лицевая → <a class="tech-link" data-tech="dec-knit-left">2 вместе лицевой с наклоном влево</a> → остальные лицевыми.</li>
+                        <li><strong>2-я спица (конец подошвы):</strong> лицевые до последних 3 петель → <a class="tech-link" data-tech="dec-knit-right">2 вместе лицевой с наклоном вправо</a> → 1 лицевая.</li>
+                        <li><strong>3-я спица (начало верха):</strong> 1 лицевая → <a class="tech-link" data-tech="dec-knit-left">2 вместе лицевой с наклоном влево</a> → остальные лицевыми.</li>
+                        <li><strong>4-я спица (конец верха):</strong> лицевые до последних 3 петель → <a class="tech-link" data-tech="dec-knit-right">2 вместе лицевой с наклоном вправо</a> → 1 лицевая.</li>
+                    </ul>
+                </li>
+                <li><strong>Номера рядов с убавками</strong> (13 рядов с убавками; остальные 11 рядов вяжутся прямо без убавок):</li>
+            </ul>
+            <div class="rhythm-pills" id="toePills">
+                <span class="pill" data-row="1">1-й</span>
+                <span class="pill" data-row="5">5-й</span>
+                <span class="pill" data-row="8">8-й</span>
+                <span class="pill" data-row="11">11-й</span>
+                <span class="pill" data-row="13">13-й</span>
+                <span class="pill" data-row="15">15-й</span>
+                <span class="pill" data-row="17">17-й</span>
+                <span class="pill" data-row="19">19-й</span>
+                <span class="pill" data-row="20">20-й</span>
+                <span class="pill" data-row="21">21-й</span>
+                <span class="pill" data-row="22">22-й</span>
+                <span class="pill" data-row="23">23-й</span>
+                <span class="pill" data-row="24">24-й</span>
+            </div>
+            <div class="result-box">
+                <strong>Итог этапа:</strong> На каждой из 4 спиц осталось по <span class="highlight">6 петель</span> (всего <span class="highlight">24 петли</span>: 12 на подошве и 12 на верху стопы).
+            </div>
+        </section>
+
+        <!-- Этап 4: Пошаговая схема трикотажного шва -->
+        <section>
+            <h2>4. Пошаговая схема трикотажного шва («петля в петлю») и ВТО</h2>
+            <p>Перед сшиванием перенесите петли на две спицы № 2 параллельно друг другу: <strong>12 петель подошвы</strong> (с 1-й и 2-й спиц) на ближнюю спицу, <strong>12 петель верха</strong> (с 3-й и 4-й спиц) на дальнюю спицу. Отрежьте нить, оставив хвост ~25 см (3,5 ширины мыска), и вденьте в тонкую металлическую иглу. Рабочая нить выходит из крайней правой петли дальней спицы.</p>
+
+            <div class="step-cards">
+                <div class="step-card">
+                    <span class="step-num">1</span>
+                    <div><strong>Подготовительный стежок № 1 (ближняя спица):</strong> Введите иглу в 1-ю петлю на ближней спице <strong>изнаночным приемом (справа налево / на себя)</strong>, протяните нить, но <em>петлю со спицы не сбрасывайте</em>.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">2</span>
+                    <div><strong>Подготовительный стежок № 2 (дальняя спица):</strong> Введите иглу в 1-ю петлю на дальней спице <strong>лицевым приемом (слева направо / от себя)</strong>, протяните нить, <em>петлю со спицы не сбрасывайте</em>.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">3</span>
+                    <div><strong>Основной раппорт — Ближняя спица («от себя — на себя»):</strong><br>
+                    • Введите иглу в 1-ю петлю ближней спицы <strong>от себя</strong> (лицевым приемом, снизу вверх через центр петли) и <strong>сбросьте ее со спицы</strong>.<br>
+                    • Сразу введите иглу во 2-ю петлю ближней спицы <strong>на себя</strong> (изнаночным приемом, справа налево) и <strong>оставьте ее на спице</strong>. Протяните нить.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">4</span>
+                    <div><strong>Основной раппорт — Дальняя спица («на себя — от себя»):</strong><br>
+                    • Введите иглу в 1-ю петлю дальней спицы <strong>на себя</strong> (изнаночным приемом, справа налево) и <strong>сбросьте ее со спицы</strong>.<br>
+                    • Сразу введите иглу во 2-ю петлю дальней спицы <strong>от себя</strong> (лицевым приемом, слева направо) и <strong>оставьте ее на спице</strong>. Протяните нить, выравнивая натяжение под размер соседних петель полотна.</div>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">5</span>
+                    <div><strong>Завершение шва:</strong> Повторяйте шаги 3 и 4 для всех пар петель, следя, чтобы петли не перекручивались. Когда на каждой спице останется по 1 последней петле, введите иглу в последнюю петлю ближней спицы <strong>от себя</strong> (сбросьте), затем в последнюю петлю дальней спицы <strong>на себя</strong> (сбросьте). Выведите иглу с нитью на изнаночную сторону носка.</div>
+                </div>
+            </div>
+
+            <label class="check-item">
+                <input type="checkbox" id="chk-wet">
+                <span><strong>Финал и ВТО:</strong> Закрепите и спрячьте кончики нитей с изнаночной стороны. Постирайте готовые носки в теплой воде со средством для шерсти, аккуратно отожмите в полотенце и высушите на блокаторах (или разложив горизонтально).</span>
+            </label>
+        </section>
+
+        <!-- Справочник всех прибавок и убавок -->
+        <section id="techniques-ref">
+            <h2>5. Справочник: описание всех видов прибавок и убавок</h2>
+            <p>Подробная техника выполнения каждого приема, используемого при вязании пятки «Стронг» и ленточного мыска (для классического способа расположения петель на спице):</p>
+
+            <div class="tech-grid">
+                <!-- Прибавка 1 -->
+                <div class="tech-card" id="card-inc-left">
+                    <div class="tech-header">
+                        <span class="tech-title">1. Прибавка из нижнего ряда с наклоном влево</span>
+                        <span class="tech-badge">Прибавка • Клин пятки (до маркера)</span>
+                    </div>
+                    <div class="tech-where"><strong>Где используется:</strong> В нечетных рядах клина подъема (1-я спица) перед первым маркером, слева от провязанной петли.</div>
+                    <div><strong>Как выполнять:</strong> Найдите петлю предыдущего (нижнего) ряда под только что провязанной петлей на правой спице. Подденьте левой спицей ее <strong>левую боковую стенку</strong> (дужку) движением спереди назад и провяжите ее <strong>лицевой за заднюю (или переднюю, не скрещивая) стенку</strong> так, чтобы новая петля легла ровно без дырочки и смотрела влево.</div>
+                </div>
+
+                <!-- Прибавка 2 -->
+                <div class="tech-card" id="card-inc-right">
+                    <div class="tech-header">
+                        <span class="tech-title">2. Прибавка из нижнего ряда с наклоном вправо</span>
+                        <span class="tech-badge">Прибавка • Клин пятки (после маркера)</span>
+                    </div>
+                    <div class="tech-where"><strong>Где используется:</strong> В нечетных рядах клина подъема (2-я спица) сразу после второго маркера, перед следующей петлей.</div>
+                    <div><strong>Как выполнять:</strong> Посмотрите на петлю на 1 ряд ниже первой петли на левой спице. Подденьте правой (или левой) спицей ее <strong>правую боковую стенку</strong> (дужку), накиньте на левую спицу и провяжите <strong>лицевой за переднюю стенку</strong> (не скрещивая). Новая петля аккуратно встроится в полотно с наклоном вправо.</div>
+                </div>
+
+                <!-- Убавка 1 -->
+                <div class="tech-card dec-card" id="card-dec-knit-left">
+                    <div class="tech-header">
+                        <span class="tech-title">3. Две вместе лицевой с наклоном влево (протяжка / SSK)</span>
+                        <span class="tech-badge dec">Убавка • Лицевые ряды пятки и начало мыска</span>
+                    </div>
+                    <div class="tech-where"><strong>Где используется:</strong> В лицевых рядах поворота пятки (над разрывом), в 35-м ряду выхода в круг, а также в начале 1-й и 3-й спиц на мыске.</div>
+                    <div><strong>Как выполнять:</strong><br>
+                    • <em>Способ 1 (протяжка):</em> Снимите 1-ю петлю как лицевую (не провязывая), следующую петлю провяжите лицевой, затем левой спицей подденьте снятую петлю и накиньте ее поверх провязанной (спустив со спицы).<br>
+                    • <em>Способ 2 (переворот стенок):</em> Разверните обе петли на левой спице так, чтобы их правые стенки оказались сзади, и провяжите их вместе лицевой за задние стенки. Сверху ляжет 2-я петля с наклоном влево.</div>
+                </div>
+
+                <!-- Убавка 2 -->
+                <div class="tech-card dec-card" id="card-dec-knit-right">
+                    <div class="tech-header">
+                        <span class="tech-title">4. Две вместе лицевой с наклоном вправо (K2tog)</span>
+                        <span class="tech-badge dec">Убавка • Правый край пятки и конец мыска</span>
+                    </div>
+                    <div class="tech-where"><strong>Где используется:</strong> В 36-м ряду замыкания правой стороны пятки перед 1-й спицей, а также в конце 2-й и 4-й спиц на мыске.</div>
+                    <div><strong>Как выполнять:</strong> Введите правую спицу слева направо сразу в <strong>две петли на левой спице за передние стенки</strong> (сначала во вторую петлю от края, затем в первую) и провяжите их одной лицевой петлей. Первая петля ляжет поверх второй, образуя ровный наклон вправо.</div>
+                </div>
+
+                <!-- Убавка 3 -->
+                <div class="tech-card dec-card" id="card-dec-purl">
+                    <div class="tech-header">
+                        <span class="tech-title">5. Две вместе изнаночной за переднюю стенку (P2tog)</span>
+                        <span class="tech-badge dec">Убавка • Изнаночные ряды поворота пятки</span>
+                    </div>
+                    <div class="tech-where"><strong>Где используется:</strong> Во всех четных (изнаночных) рядах поворота пятки при провязывании петли до разрыва и петли после разрыва.</div>
+                    <div><strong>Как выполнять:</strong> Рабочая нить находится перед работой. Введите правую спицу справа налево сразу в <strong>две петли на левой спице за передние стенки</strong> (сначала в первую, затем во вторую), захватите рабочую нить и провяжите обе петли одной изнаночной петлей. Хорошо подтяните нить, чтобы стянуть разрыв.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Инструкция пересчитана под плотность 17 п. × 22 р. (5×5 см) и вязание на 5 спицах № 2 • Прогресс сохраняется в браузере автоматически
+        </footer>
+    </div>
+
+    <!-- Всплывающее окно для быстрого просмотра техники -->
+    <div class="modal-backdrop" id="techModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <div class="modal-top">
+                <div class="modal-title" id="modalTitle">Название приема</div>
+                <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'sock_strong_5needles2_17x22_v4';
+
+        const TOE_DECREASE_ROWS = [1, 5, 8, 11, 13, 15, 17, 19, 20, 21, 22, 23, 24];
+
+        const STAGES = {
+            cuff: {
+                target: 20,
+                stitches: 'Всего: 76 п. (по 19 п. на 4 спицах № 2)',
+                getHint: (done) => {
+                    if (done >= 20) return 'Манжета готова (20 р.)! Переходите к паголенку.';
+                    return `Следующий ряд (${done + 1}-й): резинка 2×2 (спицы 1 → 2 → 3 → 4)`;
+                }
+            },
+            leg: {
+                target: 68,
+                stitches: 'Всего: 76 п. (по 19 п. на 4 спицах № 2)',
+                getHint: (done) => {
+                    if (done >= 68) return 'Паголенок готов! Выделите маркерами 2 центр. петли на стыке 1-й и 2-й спиц.';
+                    return `Следующий ряд (${done + 1}-й): лицевая гладь (спицы 1 → 2 → 3 → 4)`;
+                }
+            },
+            gusset: {
+                target: 36,
+                getStitches: (done) => {
+                    const addsPerSide = Math.ceil(done / 2);
+                    const perNeedle = 19 + addsPerSide;
+                    return `Пятка (сп. 1 и 2): по ${perNeedle} п. (всего ${perNeedle * 2} п.) | Верх: по 19 п.`;
+                },
+                getHint: (done) => {
+                    if (done >= 36) return 'Клин готов (74 п. на пятке)! Переходите к повороту пятки.';
+                    const nextRow = done + 1;
+                    return nextRow % 2 === 1
+                        ? `Следующий ряд (${nextRow}-й, нечетный): ПРИБАВКИ у маркеров на 1-й и 2-й спицах!`
+                        : `Следующий ряд (${nextRow}-й, четный): вязать прямо лицевыми по всем 4 спицам`;
+                }
+            },
+            heelturn: {
+                target: 36,
+                getStitches: (done) => {
+                    const heelStitches = Math.max(38, 74 - done);
+                    return `Пятка: ${heelStitches} п. | Верх (сп. 3 и 4): 38 п.`;
+                },
+                getHint: (done) => {
+                    if (done >= 36) return 'Пятка готова (по 19 п. на всех 4 спицах)! Начинайте стопу.';
+                    const nextRow = done + 1;
+                    if (nextRow === 35) return 'Следующий ряд (35-й, лиц.): убавка у левого разрыва и переход на спицы 3 и 4!';
+                    if (nextRow === 36) return 'Следующий ряд (36-й, круг.): убавка у правого разрыва перед 1-й спицей!';
+                    return nextRow % 2 === 1
+                        ? `Следующий ряд (${nextRow}-й, лицевой): убавка с наклоном влево + 1 лиц., разворот`
+                        : `Следующий ряд (${nextRow}-й, изнаночный): 2 вместе изн. + 1 изн., разворот`;
+                }
+            },
+            foot: {
+                target: 77,
+                stitches: 'Всего: 76 п. (по 19 п. на 4 спицах № 2)',
+                getHint: (done) => {
+                    if (done >= 77) return 'Стопа готова! Переходите к убавкам ленточного мыска.';
+                    return `Следующий ряд (${done + 1}-й): лицевая гладь (спицы 1 → 2 → 3 → 4)`;
+                }
+            },
+            toe: {
+                target: 24,
+                getStitches: (done) => {
+                    const decreasesDone = TOE_DECREASE_ROWS.filter(r => r <= done).length;
+                    const perNeedle = 19 - decreasesDone;
+                    return `На спицах: по ${perNeedle} п. на каждой из 4 спиц (всего ${perNeedle * 4} п.)`;
+                },
+                getHint: (done) => {
+                    if (done >= 24) return 'Мысок готов (по 6 п. на спице, всего 24 п.)! Закрывайте иглой.';
+                    const nextRow = done + 1;
+                    const isDecrease = TOE_DECREASE_ROWS.includes(nextRow);
+                    return isDecrease
+                        ? `Следующий ряд (${nextRow}-й): УБАВКИ (в начале 1-й и 3-й спиц, в конце 2-й и 4-й)!`
+                        : `Следующий ряд (${nextRow}-й): вязать прямо лицевыми по всем 4 спицам`;
+                }
+            }
+        };
+
+        let state = {
+            currentStage: 'cuff',
+            counts: {
+                cuff: 0,
+                leg: 0,
+                gusset: 0,
+                heelturn: 0,
+                foot: 0,
+                toe: 0
+            },
+            checks: {}
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sock_strong_5needles_17x22_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = {
+                        currentStage: parsed.currentStage || 'cuff',
+                        counts: { ...state.counts, ...(parsed.counts || {}) },
+                        checks: parsed.checks || {}
+                    };
+                }
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function updateToePills(done) {
+            const nextRow = done + 1;
+            const pills = document.querySelectorAll('#toePills .pill');
+            pills.forEach(pill => {
+                const r = parseInt(pill.dataset.row, 10);
+                pill.classList.remove('active-row', 'passed-row');
+                if (state.currentStage === 'toe') {
+                    if (r === nextRow) {
+                        pill.classList.add('active-row');
+                    } else if (r <= done) {
+                        pill.classList.add('passed-row');
+                    }
+                } else if (state.counts.toe >= r) {
+                    pill.classList.add('passed-row');
+                }
+            });
+        }
+
+        function render() {
+            const stageKey = state.currentStage;
+            const stage = STAGES[stageKey];
+            const done = state.counts[stageKey] || 0;
+            const target = stage.target;
+
+            document.getElementById('stageSelect').value = stageKey;
+            document.getElementById('countCurrent').textContent = done;
+            document.getElementById('countTarget').textContent = target;
+
+            const pct = Math.min(100, Math.round((done / target) * 100));
+            const fill = document.getElementById('progressFill');
+            fill.style.width = pct + '%';
+            fill.classList.toggle('done', done >= target);
+
+            const hintEl = document.getElementById('stageActionHint');
+            hintEl.textContent = stage.getHint(done);
+            hintEl.classList.toggle('done', done >= target);
+
+            const stitchesText = stage.getStitches ? stage.getStitches(done) : stage.stitches;
+            document.getElementById('stitchesInfo').textContent = stitchesText;
+
+            updateToePills(done);
+        }
+
+        function selectStage(stageKey) {
+            if (!STAGES[stageKey]) return;
+            state.currentStage = stageKey;
+            saveState();
+            render();
+            document.getElementById('rowCounterPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        document.getElementById('stageSelect').addEventListener('change', (e) => {
+            selectStage(e.target.value);
+        });
+
+        document.getElementById('btnPlus').addEventListener('click', () => {
+            const key = state.currentStage;
+            const max = STAGES[key].target;
+            if (state.counts[key] < max) {
+                state.counts[key] += 1;
+                saveState();
+                render();
+            }
+        });
+
+        document.getElementById('btnMinus').addEventListener('click', () => {
+            const key = state.currentStage;
+            if (state.counts[key] > 0) {
+                state.counts[key] -= 1;
+                saveState();
+                render();
+            }
+        });
+
+        document.getElementById('btnReset').addEventListener('click', () => {
+            const key = state.currentStage;
+            state.counts[key] = 0;
+            saveState();
+            render();
+        });
+
+        document.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+            chk.addEventListener('change', () => {
+                state.checks[chk.id] = chk.checked;
+                saveState();
+            });
+        });
+
+        // Интерактивные подсказки при нажатии на название прибавки/убавки
+        const modal = document.getElementById('techModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+
+        document.querySelectorAll('.tech-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const techId = link.dataset.tech;
+                const card = document.getElementById('card-' + techId);
+                if (!card) return;
+                modalTitle.textContent = card.querySelector('.tech-title').textContent;
+                modalBody.innerHTML = card.children[1].outerHTML + card.children[2].outerHTML;
+                modal.classList.add('open');
+            });
+        });
+
+        document.getElementById('modalClose').addEventListener('click', () => {
+            modal.classList.remove('open');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('open');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) {
+                modal.classList.remove('open');
+            }
+        });
+
+        loadState();
+        document.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+            if (state.checks[chk.id]) chk.checked = true;
+        });
+        render();
+    </script>
+</body>
+</html>
